@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101114">
-<title>WOLFHORN HOMEREX | Ultimate Composition & Production System</title>
+<title>LORD MORGAN | Ultimate Composition & Production System</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0c0f;--panel:#15171c;--panel2:#1c1f26;--line:#30343d;--text:#f1f2f4;--muted:#a3a8b3;--red:#a8323b;--red2:#d14b54;--green:#77c69a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29252a 0,#101115 45%,#090a0c 100%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -20,7 +20,7 @@ button,select,textarea{font:inherit}button{border:1px solid var(--line);backgrou
 <body>
 <div class="wrap">
 <header class="hero">
-  <h1 class="brand">WOLFHORN HOMEREX</h1>
+  <h1 class="brand">LORD MORGAN</h1>
   <div class="headline">ULTIMATE COMPOSITION &amp; PRODUCTION SYSTEM</div>
   <div class="sub">22 INTEGRATED LABS · ONE COMPLETE WORKSPACE</div>
   <div class="signature">LORD MORGAN SIGNATURE</div>
@@ -42,7 +42,7 @@ button,select,textarea{font:inherit}button{border:1px solid var(--line);backgrou
   </div>
   <div class="small" id="notice" aria-live="polite" style="margin-top:9px"></div>
 </section>
-<div class="footer">WOLFHORN HOMEREX · LORD MORGAN SIGNATURE</div>
+<div class="footer">LORD MORGAN SIGNATURE</div>
 </div>
 <script>
 const labs = [
@@ -203,7 +203,7 @@ function renderMulti(k,text,chips,panel,options){
  panel.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.checked=arr.includes(cb.value));
 }
 function update(){
- let count=0;const lines=["WOLFHORN HOMEREX","ULTIMATE COMPOSITION & PRODUCTION SYSTEM","22 INTEGRATED LABS · ONE COMPLETE WORKSPACE",""];
+ let count=0;const lines=["LORD MORGAM","ULTIMATE COMPOSITION & PRODUCTION SYSTEM","22 INTEGRATED LABS · ONE COMPLETE WORKSPACE",""];
  labs.forEach(([num,title,fields])=>{
   lines.push(`${num} ${title}`);
   fields.forEach(([label])=>{const val=state.get(key(num,label));if(Array.isArray(val)){if(val.length){count+=val.length;lines.push(`${label}: ${val.join(", ")}`);}}else if(val){count++;lines.push(`${label}: ${val}`);}});

@@ -1,327 +1,226 @@
-
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101014">
-<title>WOLFHORN HOMEREX</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<title>WOLFHORN HOMEREX | Ultimate Composition & Production System</title>
 <style>
-:root{--bg:#101014;--panel:#1b1b22;--line:#393943;--red:#a52b35;--gold:#c4a66a;--white:#eeeef1}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-header{text-align:center;padding:30px 16px 22px;background:linear-gradient(145deg,#24232b,#101014);border-bottom:2px solid var(--red)}
-header h1{font-size:27px;letter-spacing:3px;margin:8px 0;color:var(--gold)}
-header p{font-size:12px;letter-spacing:1px;line-height:1.7;color:#bbb}
-.tag{color:var(--red);font-size:11px;font-weight:bold;letter-spacing:2px}
-main{max-width:850px;margin:auto;padding:16px}
-h2{font-size:17px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:10px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
-label{display:block;font-size:12px;color:#c6c6ce;margin:13px 0 7px}
-input,select,textarea{width:100%;background:#101014;color:white;border:1px solid #454550;border-radius:7px;padding:12px;font-size:14px}
-textarea{min-height:85px;resize:vertical}
-button{border:0;border-radius:7px;padding:12px 15px;font-weight:bold;cursor:pointer}
-.primary{background:var(--red);color:white;width:100%;margin-top:14px}
-.secondary{background:#353540;color:white}
-.gold{background:var(--gold);color:#171717;width:100%;margin-top:12px}
-button:active{opacity:.75}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.small{font-size:11px;color:#999;line-height:1.6}
-#selected{padding:0;list-style:none}
-#selected li{padding:11px;background:#101014;border:1px solid var(--line);border-radius:7px;margin:8px 0;font-size:13px}
-.remove{float:right;background:#60252c;color:white;padding:5px 9px}
-#output{min-height:230px;line-height:1.6}
-footer{text-align:center;color:#777;padding:25px;font-size:11px;letter-spacing:1px}
-@media(max-width:480px){.grid{grid-template-columns:1fr}header h1{font-size:23px}}
+:root{color-scheme:dark;--bg:#0b0c0f;--panel:#15171c;--panel2:#1c1f26;--line:#30343d;--text:#f1f2f4;--muted:#a3a8b3;--red:#a8323b;--red2:#d14b54;--green:#77c69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29252a 0,#101115 45%,#090a0c 100%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:24px 16px 60px}.hero{text-align:center;padding:34px 16px 28px;border:1px solid #343039;border-radius:18px;background:linear-gradient(145deg,#1b1b20,#101115 65%);box-shadow:0 18px 55px #0008}
+.brand{font-size:clamp(28px,6vw,48px);letter-spacing:.13em;font-weight:900;margin:0;color:#f4f1f1}.headline{font-size:clamp(15px,3vw,22px);letter-spacing:.12em;font-weight:750;margin:8px 0 4px}.sub{color:#c1aeb0;font-size:12px;letter-spacing:.16em}.signature{font-size:10px;letter-spacing:.22em;color:#85828a;margin-top:13px}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0}.stat{color:var(--muted);font-size:13px}.stat strong{color:var(--green);font-size:20px;margin-left:6px}
+button,select,textarea{font:inherit}button{border:1px solid var(--line);background:#252831;color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}button:hover{border-color:var(--red2)}button.primary{background:linear-gradient(135deg,#9e2934,#64232a);border-color:#b6424b}button.danger{background:#241719;border-color:#673038;color:#f1c5c8}
+.lab{border:1px solid var(--line);background:linear-gradient(145deg,#17191f,#111318);border-radius:14px;margin:12px 0;overflow:hidden}.labhead{display:flex;align-items:center;gap:12px;padding:15px 17px;background:#1b1e25;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}.labhead:focus-visible{outline:2px solid var(--red2);outline-offset:-3px}.labhead:after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}.labhead[aria-expanded="false"]:after{transform:rotate(-90deg)}.fields.collapsed{display:none}.num{font-size:11px;font-weight:800;color:#ffb5ba;border:1px solid #74404a;background:#351e24;padding:4px 8px;border-radius:6px}.labtitle{font-size:14px;font-weight:850;letter-spacing:.07em}.fields{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field label{display:block;font-size:12px;font-weight:750;color:#d6d8dd;margin-bottom:7px;letter-spacing:.025em}.field select{width:100%;background:#0d0f13;color:var(--text);border:1px solid #3a3e48;border-radius:9px;padding:11px 12px;min-height:44px;outline:none}.field select:focus{border-color:var(--red2)}.multi{border:1px solid #3a3e48;border-radius:9px;background:#0d0f13;min-height:44px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:#c4c8d0}.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.chip{font-size:11px;background:#342127;border:1px solid #70404a;color:#f1c4c8;padding:3px 7px;border-radius:20px}.panel{display:none;margin-top:8px;padding:10px;background:#20232b;border:1px solid #414652;border-radius:10px;max-height:270px;overflow:auto}.panel.open{display:block}.option{display:flex;align-items:flex-start;gap:9px;padding:6px 2px;font-size:13px;color:#e0e2e7}.option input{accent-color:#c3444e;margin-top:3px}.panelactions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.small{font-size:11px;color:var(--muted)}
+.final{margin-top:24px;border:1px solid #674047;border-radius:15px;background:linear-gradient(145deg,#1b171c,#111318);padding:18px}.final h2{font-size:16px;letter-spacing:.1em;margin:0 0 6px}.final textarea{width:100%;min-height:280px;margin:12px 0;background:#090b0e;color:#e8e9ed;border:1px solid #383c46;border-radius:10px;padding:13px;resize:vertical;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.actions{display:flex;gap:9px;flex-wrap:wrap}.footer{text-align:center;color:#777b85;font-size:10px;letter-spacing:.2em;margin:22px}
+@media(max-width:650px){.wrap{padding:12px 10px 40px}.fields{grid-template-columns:1fr;gap:13px}.hero{padding:27px 10px}.labhead{padding:13px}.fields{padding:13px}.toolbar{align-items:stretch}.toolbar button{flex:1}}
 </style>
 </head>
 <body>
-<header>
-<div class="tag">LORD MORGAN SIGNATURE</div>
-<h1>WOLFHORN HOMEREX</h1>
-<p>ULTIMATE COMPOSITION & PRODUCTION SYSTEM<br>
-21 INTEGRATED LABS | 42 FEATURED PRESETS<br>
-ENGINEERED FOR EXTREME METAL COMPOSITION</p>
+<div class="wrap">
+<header class="hero">
+  <h1 class="brand">WOLFHORN HOMEREX</h1>
+  <div class="headline">ULTIMATE COMPOSITION &amp; PRODUCTION SYSTEM</div>
+  <div class="sub">21 INTEGRATED LABS · ONE COMPLETE WORKSPACE</div>
+  <div class="signature">LORD MORGAN SIGNATURE</div>
 </header>
-
-<main>
-<section class="panel">
-<h2>01 — GLOBAL CONFIGURATION</h2>
-<div class="grid">
-<div>
-<label>Primary Genre</label>
-<select id="genre">
-<option>Melodic Black Metal</option>
-<option>Raw Black Metal</option>
-<option>Atmospheric Black Metal</option>
-<option>Symphonic Black Metal</option>
-<option>Death Metal</option>
-<option>Melodic Death Metal</option>
-<option>Gothic Metal</option>
-<option>Power Metal</option>
-<option>Doom Metal</option>
-<option>Thrash Metal</option>
-<option>Extreme Metal</option>
-<option>Custom Genre</option>
-</select>
+<div class="toolbar">
+  <div class="stat">PRESET TERPILIH <strong id="count">0</strong></div>
+  <button id="expandAll">BUKA SEMUA LAB</button>
+  <button id="collapseAll">TUTUP SEMUA LAB</button>
 </div>
-<div>
-<label>Tempo (BPM)</label>
-<input id="bpm" type="number" value="120" min="30" max="300">
+<main id="labs"></main>
+<section class="final">
+  <h2>FINAL PROMPT GENERATOR</h2>
+  <div class="small">Prompt dirangkai otomatis berdasarkan preset yang dipilih. Kolom ini dapat diedit sebelum disalin.</div>
+  <textarea id="output" spellcheck="false" aria-label="Final prompt"></textarea>
+  <div class="actions">
+    <button class="primary" id="copy">COPY FINAL PROMPT</button>
+    <button id="download">DOWNLOAD .TXT</button>
+    <button class="danger" id="reset">RESET ALL PRESETS</button>
+  </div>
+  <div class="small" id="notice" aria-live="polite" style="margin-top:9px"></div>
+</section>
+<div class="footer">WOLFHORN HOMEREX · LORD MORGAN SIGNATURE</div>
 </div>
-<div>
-<label>Musical Key</label>
-<select id="key">
-<option>Not specified</option>
-<option>A minor</option><option>B minor</option>
-<option>C minor</option><option>D minor</option>
-<option>E minor</option><option>F minor</option>
-<option>G minor</option>
-</select>
-</div>
-<div>
-<label>Guitar Tuning</label>
-<select id="tuning">
-<option>Standard E</option>
-<option>Eb Standard</option>
-<option>D Standard</option>
-<option>C Standard</option>
-<option>B Standard</option>
-<option>Drop D</option>
-<option>Drop C</option>
-<option>Drop B</option>
-<option>Custom Tuning</option>
-</select>
-</div>
-</div>
-<label>Vocal Configuration</label>
-<select id="vocal">
-<option>No vocals / Instrumental</option>
-<option>Raw Black Metal Screams</option>
-<option>High-pitched Black Metal Screams</option>
-<option>Deep Harsh Vocals</option>
-<option>Death Metal Growls</option>
-<option>Clean Male Vocals</option>
-<option>Clean Female Vocals</option>
-<option>Gothic Female Vocals</option>
-<option>Custom Vocal Character</option>
-</select>
-</section>
-
-<section class="panel">
-<h2>02 — INTEGRATED LABS</h2>
-<label>Select Laboratory</label>
-<select id="lab"></select>
-<label>Select Preset (12 options per lab)</label>
-<select id="preset"></select>
-<p class="small">Each laboratory contains 12 configurable preset variations. Select and add multiple labs to build your composition.</p>
-<button class="primary" onclick="addPreset()">+ ADD LAB CONFIGURATION</button>
-</section>
-
-<section class="panel">
-<h2>03 — ACTIVE CONFIGURATIONS</h2>
-<ul id="selected"><li class="small">No laboratory configurations selected.</li></ul>
-<button class="secondary" onclick="clearPresets()">CLEAR ALL CONFIGURATIONS</button>
-</section>
-
-<section class="panel">
-<h2>04 — CUSTOM INSTRUCTIONS</h2>
-<label>Additional Musical Directions</label>
-<textarea id="custom" placeholder="Describe your desired riffs, arrangements, instrument character, production style, or other musical details..."></textarea>
-<label>Negative Prompt / Excluded Elements</label>
-<textarea id="negative" placeholder="Example: No keyboards, no orchestral elements, no clean guitar, no electronic drums..."></textarea>
-</section>
-
-<section class="panel">
-<h2>05 — SUNO PROMPT GENERATOR</h2>
-<button class="gold" onclick="generate()">GENERATE SUNO PROMPT</button>
-<label>Generated Prompt</label>
-<textarea id="output" placeholder="Your generated Suno prompt will appear here..." readonly></textarea>
-<button class="primary" onclick="copyPrompt()">COPY SUNO PROMPT</button>
-<p class="small">Review the generated prompt before using it in Suno AI. This tool generates text instructions, not audio.</p>
-</section>
-</main>
-
-<footer>
-WOLFHORN HOMEREX<br>
-LORD MORGAN SIGNATURE<br>
-ONE SYSTEM. 21 LABS. HUNDREDS OF PRESETS.
-</footer>
-
 <script>
-const labs=[
-"Genre Lab",
-"Atmosphere & Mood Lab",
-"Music Theory Lab",
-"Duration & Time Signature Lab",
-"Tempo & Rhythm Lab",
-"Songwriting & Arrangement Lab",
-"Guitar Riff Character Lab",
-"Guitar Technique Lab",
-"Guitar Sound Lab",
-"Amp & Cabinet Lab",
-"Bass Lab",
-"Drum Sound Lab",
-"Drum Technique Lab",
-"Vocal Lab",
-"Orchestral & Keyboard Lab",
-"Sound Effects Lab",
-"Mixing Lab",
-"Mastering Lab",
-"Production Quality Lab",
-"Special Production Presets",
-"Lyrics & Vocal Production Lab"
+const labs = [
+["01","GENRE LAB",[
+["Primary Genre",["Melodic Black Metal","Atmospheric Black Metal","Symphonic Black Metal","Raw Black Metal","Depressive Suicidal Black Metal","Death Metal","Melodic Death Metal","Gothic Metal","Doom Metal","Progressive Metal","Power Metal","Heavy Metal","Thrash Metal","Extreme Metal"]],
+["Genre Fusion",["Melodic Black Metal","Atmospheric Black Metal","Symphonic Metal","Death Metal","Doom Metal","Gothic Metal","Progressive Metal","Orchestral Metal","Cinematic Metal","Folk Metal","Viking Metal"]],
+["Subgenre Character",["Scandinavian","Norwegian","Swedish","Finnish","Old School","Modern Extreme","Underground","Epic","Melancholic","Cinematic"]]]],
+["02","ATMOSPHERE & MOOD LAB",[
+["Atmosphere",["Dark","Cold","Frozen","Mysterious","Haunting","Melancholic","Desolate","Majestic","Cinematic","Apocalyptic","Ethereal","Ancient","War-torn"]],
+["Emotional Character",["Sad","Desperate","Tragic","Angry","Furious","Triumphant","Heroic","Solemn","Aggressive","Doom-laden","Nostalgic","Contemplative"]],
+["Atmospheric Layers",["Dense ambience","Ethereal textures","Dark drones","Frozen soundscapes","Cinematic tension","Choir atmosphere","Orchestral depth","Minimal ambience"]]]],
+["03","MUSIC THEORY LAB",[
+["Key / Tonality",["E minor","D minor","C minor","B minor","A minor","F# minor","G minor","Eb minor","Phrygian","Phrygian dominant","Aeolian","Dorian","Harmonic minor","Melodic minor"]],
+["Melodic Language",["Scandinavian melodic","Classical minor","Dark modal","Harmonic minor runs","Dissonant","Chromatic","Neoclassical","Modal atmospheric"]],
+["Harmony",["Minor triads","Power chords","Dissonant intervals","Octave harmony","Parallel thirds","Fifths","Suspended chords","Pedal tones","Counterpoint"]]]],
+["04","DURATION & TIME SIGNATURE LAB",[
+["Song Duration",["1:30–2:30","2:30–3:30","3:30–4:30","4:30–5:30","5:30–6:30","6:30–7:30","7:30–8:30","8:30–10:00","10:00–12:00","12:00–15:00","15:00+"]],
+["Time Signature",["4/4","3/4","6/8","5/4","7/8","7/4","9/8","12/8","Mixed meter","Changing time signature"]],
+["Section Timing",["Short intro","Extended atmospheric intro","Balanced sections","Long instrumental passages","Extended outro","Progressive multi-section"]]]],
+["05","TEMPO & RHYTHM LAB",[
+["Tempo BPM",["50–70 BPM","70–90 BPM","90–110 BPM","110–130 BPM","130–150 BPM","150–170 BPM","170–190 BPM","190–210 BPM","210–240 BPM","240+ BPM","Variable tempo"]],
+["Rhythmic Feel",["Straight","Half-time","Double-time","Galloping","Driving","Marching","Syncopated","Lurching","Polyrhythmic","Free-time ambience"]],
+["Tempo Movement",["Constant tempo","Gradual acceleration","Gradual deceleration","Sudden tempo changes","Blast-beat climax","Dynamic tempo shifts"]]]],
+["06","SONGWRITING & ARRANGEMENT LAB",[
+["Song Structure",["Intro / Verse / Chorus / Outro","Pre-chorus / Bridge","Atmospheric intro / Main riff","Melodic theme / Climax","Slow build / Explosive climax","Instrumental / Vocal / Instrumental","Main theme / Variation / Reprise / Finale","Multi-verse / Solo","Cinematic multi-movement","Extended epic","Ambient intro / Outro","Continuous without chorus","Traditional black metal","Symphonic black metal","Doom structure","Progressive multi-section","Experimental nonlinear"]],
+["Arrangement Flow",["Atmospheric opening","Immediate full-band entrance","Gradual instrumental build","Alternating fast and slow","Melodic interlude","Orchestral transition","Extended guitar solo","Massive final climax","Abrupt ending","Long fading outro"]],
+["Instrumental Balance",["Guitar dominant","Vocal dominant","Balanced band","Orchestral dominant","Atmosphere dominant","Extended instrumental sections"]]]],
+["07","GUITAR RIFF CHARACTER LAB",[
+["Riff Character",["Sad / Melancholic","Epic / Majestic","Triumphant","Aggressive / Furious","Dark / Sinister","Cold / Atmospheric","Emotional / Dramatic","Heroic / Uplifting","Warlike","Mysterious","Raw","Brutal","Hypnotic","Technical / Progressive","Cinematic","Doom / Mournful"]],
+["Riff Construction",["Memorable main riff","Fast melodic riff","Slow crushing riff","Harmonized twin-guitar riff","Pedal-point riff","Dissonant riff","Minor-key melodic riff","Driving rhythmic riff","Repetitive hypnotic riff","Call-and-response riff"]],
+["Riff Development",["Variation and reprise","Ascending melodic progression","Descending dark progression","Layered harmonized progression","Dynamic stop-start","Continuous tremolo melody"]]]],
+["08","GUITAR TECHNIQUE LAB",[
+["Rhythm Techniques",["Alternate picking","Down picking","Tremolo picking","Palm muting","Power chords","Open chords","Dissonant chord clusters","Octave playing","Chord strumming","Galloping picking","Pedal tones","Feedback sustain"]],
+["Lead Techniques",["Legato","Hammer-ons / Pull-offs","Slides","Bends","Vibrato","Natural harmonics","Artificial harmonics","Pinch harmonics","Sweep picking","Arpeggios","String skipping","Tapping","Hybrid picking"]],
+["Lead Character",["Melodic solo","Neoclassical solo","Emotional solo","Technical solo","Atmospheric lead","Dissonant lead","Virtuoso solo","Harmonized lead"]]]],
+["09","GUITAR SOUND LAB",[
+["Tone Character",["Cold and sharp","Thick and aggressive","Raw and gritty","Dark and warm","Bright and cutting","Dense and massive","Thin underground tone","Modern tight tone","Vintage distorted tone"]],
+["Distortion Character",["High-gain saturation","Raw fuzz distortion","Tight modern distortion","Vintage amp distortion","Grainy black metal distortion","Layered distortion","Moderate overdrive"]],
+["Stereo & Layering",["Wide stereo rhythm","Double-tracked rhythm","Quad-tracked rhythm","Center lead guitar","Wide harmonized leads","Ambient guitar layers","Octave-doubled guitar"]]]],
+["10","AMP & CABINET LAB",[
+["Amplifier Character",["British high gain","Modern high gain","Vintage tube amp","Raw solid-state","Classic distortion","Fuzzy underground amp","Tight modern metal amp"]],
+["Cabinet Character",["4x12 cabinet","2x12 cabinet","Vintage cabinet","Modern cabinet","Dark cabinet","Bright cabinet","Roomy cabinet"]],
+["Microphone Character",["Dynamic close mic","Condenser room mic","Ribbon mic","Dual microphone blend","Close and room blend","Direct amp simulation"]],
+["Guitar Layer Preset",["4 rhythm + 3 booster + 3 lead layers","Double rhythm + stereo leads","Quad rhythm + dual lead","Single raw rhythm layer","Wide cinematic guitar stack"]]]],
+["11","BASS LAB",[
+["Bass Tone",["Deep and warm","Aggressive distorted","Clean and defined","Raw underground","Midrange growl","Thick low end","Vintage bass tone"]],
+["Bass Technique",["Fingerstyle","Pick playing","Palm-muted bass","Fast alternate picking","Galloping bass","Sustained bass","Melodic bass runs","Double bass guitar feel"]],
+["Bass Arrangement",["Follow rhythm guitars","Independent melodic bass","Octave reinforcement","Counter-melody","Driving low-end pulse","Sparse atmospheric bass"]]]],
+["12","DRUM SOUND LAB",[
+["Kick Sound",["Deep punchy kick","Fast tight kick","Natural acoustic kick","Clicky metal kick","Dark heavy kick","Double-kick focused"]],
+["Snare Sound",["Sharp cracking snare","Deep body snare","Dry raw snare","Metallic snare","Roomy snare","Vintage snare"]],
+["Cymbal Sound",["Bright cutting cymbals","Dark cymbals","Thin washy cymbals","Aggressive crash","Ride-focused","Natural realistic cymbals"]],
+["Room & Kit",["Dry close-miked kit","Large room ambience","Natural live kit","Tight modern kit","Raw underground kit","Massive cinematic drums"]]]],
+["13","DRUM TECHNIQUE LAB",[
+["Core Techniques",["Blast beat","Traditional blast beat","Gravity blast","Skank beat","D-beat","Double bass","Half-time","Fast punk beat","Galloping rhythm","Syncopated groove"]],
+["Advanced Techniques",["Ride blast","China cymbal accents","Polyrhythmic patterns","Double-kick variations","Rapid snare fills","Tom-driven transitions","Odd-meter grooves","Dynamic ghost notes"]],
+["Drum Arrangement",["Continuous blast beats","Alternating blast and groove","Slow atmospheric passages","Progressive drum transitions","Explosive fills","Dynamic final climax"]]]],
+["14","VOCAL LAB",[
+["Vocal Gender",["Male vocals","Female vocals","Male + Female duet","Male choir","Female choir","Mixed choir","Instrumental only"]],
+["Voice Range",["Deep bass","Low baritone","Baritone","Tenor","High tenor","Soprano","Alto","Wide range"]],
+["Vocal Mode",["Harsh vocals","Clean vocals","Mixed clean and harsh","Spoken narration","Whispered vocals","Chant vocals","Choir vocals"]],
+["Vocal Techniques",["Low growl","Deep growl","High scream","Black metal shriek","Raspy scream","Fry scream","False cord scream","Clean melodic singing","Operatic singing","Whisper","Spoken word","Layered choir"]],
+["Vocal Delivery",["Aggressive","Cold / Distant","Dark / Sinister","Emotional / Melancholic","Sad / Desperate","Epic / Majestic","Powerful / Commanding","Dramatic / Theatrical","Haunting / Eerie","Raw / Primitive","Raspy / Gritty","Controlled / Articulate","Ferocious / Violent","Atmospheric / Ethereal","Deep / Authoritative","Solemn / Ceremonial","Passionate / Intense","Calm / Narrative","Hypnotic"]],
+["Vocal Harmony / Layering",["Single vocal","Double tracked","Triple tracked","Quadruple tracked","High / Low layers","Unison","Octave harmony","Third harmony","Fifth harmony","Parallel harmony","Counterpoint","Call and response","Lead with backing vocals","Choir","Harsh choir","Clean + harsh","Distant backing","Massive epic choir","Gregorian choir","Orchestral choir","No harmony"]]]],
+["15","ORCHESTRAL & KEYBOARD LAB",[
+["Orchestral Elements",["Full strings","Cello","Violin","Viola","Double bass","Brass section","French horns","Trombones","Timpani","Choir ensemble","Cinematic orchestra"]],
+["Keyboard & Synth",["Dark piano","Grand piano","Pipe organ","Church organ","Harpsichord","Analog synthesizer","Pad textures","Drone textures","Arpeggiated synth","Atmospheric keys"]],
+["Arrangement Role",["Background ambience","Melodic counterpoint","Intro and outro","Main theme","Epic climax","Full symphonic arrangement"]]]],
+["16","SOUND EFFECTS LAB",[
+["Environmental FX",["Wind","Storm","Thunder","Rain","Fire","Distant battlefield","Creepy forest","Cavern ambience","Distant bells","Ancient ruins"]],
+["Cinematic FX",["Risers","Impacts","Booms","Reverse textures","Metallic hits","Dark drones","Whooshes","Sub drops","Transition sweeps"]],
+["Texture FX",["Vinyl noise","Tape saturation","Feedback","Distorted ambience","Granular textures","Distant whispers","Reverb tails","Atmospheric noise"]]]],
+["17","MIXING LAB",[
+["Mix Balance",["Guitar-forward","Vocal-forward","Drum-forward","Bass-forward","Balanced full mix","Atmosphere-forward"]],
+["Stereo Image",["Wide stereo guitars","Centered bass and kick","Wide orchestral layers","Narrow raw mix","Natural stereo image","Massive cinematic width"]],
+["Processing",["Parallel compression","Multiband compression","Transient shaping","Saturation","Dynamic EQ","Bus compression","Sidechain control","Reverb sends","Delay effects"]],
+["Mix Character",["Raw underground","Clear modern","Dense aggressive","Organic natural","Dark atmospheric","Polished cinematic"]]]],
+["18","MASTERING LAB",[
+["Mastering Character",["Raw and dynamic","Loud modern metal","Balanced and powerful","Dark and dense","Wide cinematic","Vintage organic"]],
+["Loudness Approach",["Dynamic master","Moderate loudness","Competitive loudness","High loudness","Streaming optimized"]],
+["Final Tone",["Deep low end","Tight bass","Aggressive mids","Smooth highs","Bright presence","Dark top end","Balanced frequency spectrum"]],
+["Stereo Master",["Wide stereo","Controlled stereo","Mono-compatible","Natural dynamic width"]]]],
+["19","PRODUCTION QUALITY LAB",[
+["Recording Quality",["Professional studio","High-end studio","Raw underground recording","Vintage analog character","Modern digital clarity","Live room character"]],
+["Performance Feel",["Tight precise performance","Human natural performance","Raw imperfect performance","Virtuosic performance","Dynamic expressive performance"]],
+["Production Detail",["Highly detailed","Dense layered production","Minimalist production","Atmospheric depth","Organic instrument separation","Aggressive sonic density"]],
+["Overall Finish",["Polished professional","Raw authentic","Cinematic immersive","Classic underground","Modern extreme metal"]]]],
+["20","SPECIAL PRODUCTION PRESETS",[
+["Signature Presets",["Scandinavian Black Metal","Melodic Atmospheric Black Metal","Epic Symphonic Black Metal","Raw Norwegian Black Metal","Swedish Melodic Black Metal","Modern Extreme Metal","Cinematic Orchestral Metal","Dark Gothic Metal","Melancholic Black Metal","Majestic Battle Metal","Progressive Extreme Metal","Old-school Underground Metal","Massive Layered Guitar Production","Atmospheric Soundscape Metal"]],
+["Production Era",["Early 1990s underground","Late 1990s Scandinavian","2000s melodic extreme metal","Modern contemporary metal","Timeless classic metal"]],
+["Studio Character",["WOLFHORN HOMEREX signature sound","Raw analog-inspired","Modern high-definition","Cinematic layered production","Underground extreme production"]]]],
+["21","LYRICS & VOCAL PRODUCTION LAB",[
+["Lyrics Theme",["Dark fantasy","Infernal dominion","Ancient kingdoms","Forgotten civilizations","Norse mythology","Greek mythology","Egyptian mythology","Medieval darkness","Ancient warfare","War and destruction","Apocalypse","Armageddon","Death and mortality","Eternal darkness","Spiritual conflict","Religious symbolism","Existential philosophy","Human suffering","Inner struggle","Depression / Isolation","Betrayal / Vengeance","Hatred / Revenge","Power / Domination","Corruption / Tyranny","Rebellion / Resistance","Fate / Destiny","Time / Eternity","Mysticism / Ancient rituals","Nature / Cosmic darkness","Tragic love","Lost memories","Despair / Nihilism","Historical tragedy","Instrumental"]],
+["Lyrics Language",["English","Indonesian","Latin","Old English","Old Norse","German","French","Italian","Spanish","Portuguese","Greek","Ancient Greek","Sanskrit","Arabic","Japanese","Mandarin Chinese","Russian","Polish","Swedish","Norwegian","Finnish","Icelandic","Bilingual English / Indonesian","English / Latin","Multilingual","Instrumental"]],
+["Lyrics Style & Rhyme",["Dark poetry","Epic poetry","Classical poetry","Gothic poetry","Romantic tragedy","Philosophical","Mythological storytelling","Cinematic storytelling","Historical chronicle","Narrative prose","Symbolic / Metaphorical","Abstract / Surreal","Existential","Ancient literary","Shakespearean","Biblical literary","Minimalist","Descriptive imagery","Confrontational","Repetitive chant","Couplets","Alternate rhyme","Cross rhyme","Internal rhyme","Multisyllabic rhyme","Free verse","No fixed rhyme"]],
+["Lyrics Density",["Very minimal","Minimal","Sparse","Moderate","Balanced","Dense","Very dense","Rapid fire","Long narrative","Repetitive refrain","Chant based","Instrumental dominant","Occasional vocal","Vocal heavy"]],
+["Narrative Perspective",["First person","Second person","Third person","First person plural","Omniscient narrator","Inner monologue","Direct dialogue","Mythological narrator","Historical narrator","Ancient chronicler","Witness","Victim","Warrior","Ruler","Spiritual","Philosophical observer","Symbolic narration","Multiple perspectives"]],
+["Lyrics Length",["Very short","Short","Medium","Standard full song","Extended","Long narrative","Epic poetic","Multi verse","Long storytelling","Minimal repeated phrases","Instrumental"]],
+["Vocal Production",["Dry upfront vocal","Dark long reverb","Short room reverb","Stereo vocal layers","Double-tracked harsh vocal","Layered clean and harsh","Distant atmospheric backing","Massive choir treatment","Delay throws","Natural vocal dynamics"]],
+["Song Structure for Lyrics",["Intro / Verse / Chorus / Outro","Verse / Pre-chorus / Chorus / Bridge","Multi-verse narrative","Continuous without chorus","Repetitive chant structure","Cinematic multi-section","Extended epic storytelling","Instrumental with vocal passages","Progressive nonlinear structure"]]]]
 ];
 
-const variations=[
-["Raw & Primitive","Dry & Organic"],
-["Aggressive & Intense","Dark & Hostile"],
-["Melodic & Expressive","Cold & Bleak"],
-["Old-School & Classic","Modern & Powerful"],
-["Technical & Precise","Atmospheric & Spacious"],
-["Heavy & Crushing","Fast & Relentless"],
-["Minimal & Direct","Complex & Layered"],
-["Epic & Dramatic","Uncompromising & Extreme"],
-["Tight & Controlled","Loose & Natural"],
-["Dense & Massive","Clear & Articulate"],
-["Dynamic & Evolving","Subtle & Restrained"],
-["Experimental & Unconventional","Custom Signature"]
-];
-
-const descriptions=[
-"raw, primitive character with an unpolished organic approach",
-"dry, organic character with minimal processing and natural definition",
-"aggressive, intense character with forceful execution",
-"dark, hostile character with a bleak and oppressive atmosphere",
-"melodic, expressive character with clearly defined musical identity",
-"cold, bleak character with restrained emotional expression",
-"old-school classic character with traditional extreme metal aesthetics",
-"modern powerful character with strong definition and controlled production",
-"technical, precise character with disciplined execution",
-"atmospheric, spacious character with carefully controlled depth",
-"heavy, crushing character with powerful low-end presence",
-"fast, relentless character with consistent forward momentum",
-"minimal, direct character with no unnecessary embellishment",
-"complex, layered character with clearly separated musical elements",
-"epic, dramatic character with strong dynamic development",
-"uncompromising extreme character with maximum intensity",
-"tight, controlled character with precise timing and articulation",
-"loose, natural character with organic human performance",
-"dense, massive character with substantial sonic weight",
-"clear, articulate character with instrument separation",
-"dynamic, evolving character with changing intensity",
-"subtle, restrained character with carefully controlled expression",
-"experimental, unconventional character with distinctive musical ideas",
-"custom signature configuration with user-defined characteristics"
-];
-
-let active=[];
-const labSelect=document.getElementById("lab");
-const presetSelect=document.getElementById("preset");
-
-labs.forEach((name,i)=>{
-const option=document.createElement("option");
-option.value=i;
-option.textContent=String(i+1).padStart(2,"0")+" — "+name;
-labSelect.appendChild(option);
+const multiFields = new Set([
+"01|Genre Fusion","02|Atmospheric Layers","03|Harmony","06|Arrangement Flow","07|Riff Character","07|Riff Construction","07|Riff Development",
+"08|Rhythm Techniques","08|Lead Techniques","08|Lead Character","09|Tone Character","09|Distortion Character","09|Stereo & Layering",
+"11|Bass Technique","11|Bass Arrangement","12|Kick Sound","12|Snare Sound","12|Cymbal Sound","12|Room & Kit",
+"13|Core Techniques","13|Advanced Techniques","13|Drum Arrangement","15|Orchestral Elements","15|Keyboard & Synth","15|Arrangement Role",
+"16|Environmental FX","16|Cinematic FX","16|Texture FX","17|Mix Balance","17|Stereo Image","17|Processing","17|Mix Character",
+"20|Signature Presets"
+]);
+const state = new Map();
+const key = (lab,field)=>lab+"|"+field;
+const root=document.getElementById("labs");
+labs.forEach(([num,title,fields])=>{
+ const section=document.createElement("section");section.className="lab";
+ const head=document.createElement("div");head.className="labhead";head.tabIndex=0;head.setAttribute("role","button");head.setAttribute("aria-expanded","true");
+ const gridId=`lab-${num}`;head.setAttribute("aria-controls",gridId);
+ head.innerHTML=`<span class="num">${num}</span><span class="labtitle">${title}</span>`;
+ section.appendChild(head);
+ const grid=document.createElement("div");grid.className="fields";grid.id=gridId;
+ const toggleLab=()=>{const open=head.getAttribute("aria-expanded")==="true";head.setAttribute("aria-expanded",String(!open));grid.classList.toggle("collapsed",open);};
+ head.addEventListener("click",toggleLab);head.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleLab();}});
+ fields.forEach(([label,options])=>{
+  const k=key(num,label), multi=multiFields.has(k), wrap=document.createElement("div");wrap.className="field";
+  const lab=document.createElement("label");lab.textContent=label;wrap.appendChild(lab);
+  if(!multi){
+   const sel=document.createElement("select");sel.innerHTML='<option value="">Pilih preset...</option>'+options.map(o=>`<option>${o.replaceAll("&","&amp;").replaceAll("<","&lt;")}</option>`).join("");
+   sel.addEventListener("change",()=>{state.set(k,sel.value);update();});wrap.appendChild(sel);
+  }else{
+   const trigger=document.createElement("div");trigger.className="multi";trigger.tabIndex=0;trigger.setAttribute("role","button");
+   const text=document.createElement("span");text.textContent="Pilih beberapa preset";const arrow=document.createElement("span");arrow.textContent="▾";trigger.append(text,arrow);wrap.appendChild(trigger);
+   const chips=document.createElement("div");chips.className="chips";wrap.appendChild(chips);
+   const panel=document.createElement("div");panel.className="panel";
+   options.forEach(opt=>{
+    const row=document.createElement("label");row.className="option";
+    const cb=document.createElement("input");cb.type="checkbox";cb.value=opt;cb.addEventListener("change",()=>{
+      const arr=state.get(k)||[];state.set(k,cb.checked?[...arr,opt]:arr.filter(x=>x!==opt));renderMulti(k,text,chips,panel,options);update();
+    });row.append(cb,document.createTextNode(opt));panel.appendChild(row);
+   });
+   const actions=document.createElement("div");actions.className="panelactions";
+   const clear=document.createElement("button");clear.textContent="CLEAR";clear.type="button";clear.addEventListener("click",()=>{state.set(k,[]);renderMulti(k,text,chips,panel,options);update();});
+   const done=document.createElement("button");done.textContent="DONE";done.type="button";done.className="primary";done.addEventListener("click",()=>panel.classList.remove("open"));
+   actions.append(clear,done);panel.appendChild(actions);wrap.appendChild(panel);
+   const toggle=()=>panel.classList.toggle("open");trigger.addEventListener("click",toggle);trigger.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+   renderMulti(k,text,chips,panel,options);
+  }
+  grid.appendChild(wrap);
+ });
+ section.appendChild(grid);root.appendChild(section);
 });
-
-function loadPresets(){
-const index=Number(labSelect.value);
-presetSelect.innerHTML="";
-variations.forEach((pair,i)=>{
-pair.forEach((name,j)=>{
-const n=i*2+j;
-const option=document.createElement("option");
-option.value=n;
-option.textContent="Preset "+String(n+1).padStart(2,"0")+" — "+name;
-presetSelect.appendChild(option);
+function renderMulti(k,text,chips,panel,options){
+ const arr=state.get(k)||[];text.textContent=arr.length?`${arr.length} preset dipilih`:"Pilih beberapa preset";
+ chips.innerHTML=arr.map(x=>`<span class="chip">${x.replaceAll("&","&amp;").replaceAll("<","&lt;")}</span>`).join("");
+ panel.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.checked=arr.includes(cb.value));
+}
+function update(){
+ let count=0;const lines=["WOLFHORN HOMEREX","ULTIMATE COMPOSITION & PRODUCTION SYSTEM","21 INTEGRATED LABS · ONE COMPLETE WORKSPACE",""];
+ labs.forEach(([num,title,fields])=>{
+  lines.push(`${num} ${title}`);
+  fields.forEach(([label])=>{const val=state.get(key(num,label));if(Array.isArray(val)){if(val.length){count+=val.length;lines.push(`${label}: ${val.join(", ")}`);}}else if(val){count++;lines.push(`${label}: ${val}`);}});
+  lines.push("");
+ });
+ document.getElementById("count").textContent=count;
+ document.getElementById("output").value=lines.join("\n").trim();
+}
+document.getElementById("copy").addEventListener("click",async()=>{
+ const out=document.getElementById("output");try{await navigator.clipboard.writeText(out.value);document.getElementById("notice").textContent="Final Prompt berhasil disalin.";}catch(e){out.focus();out.select();const copied=document.execCommand("copy");document.getElementById("notice").textContent=copied?"Final Prompt berhasil disalin.":"Salin manual: teks sudah dipilih.";}
 });
+document.getElementById("download").addEventListener("click",()=>{
+ const blob=new Blob([document.getElementById("output").value],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="WOLFHORN-HOMEREX-Final-Prompt.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 });
-}
-labSelect.addEventListener("change",loadPresets);
-loadPresets();
-
-function addPreset(){
-const li=Number(labSelect.value);
-const pi=Number(presetSelect.value);
-active.push({
-lab:labs[li],
-preset:"Preset "+String(pi+1).padStart(2,"0")+" — "+variations[Math.floor(pi/2)][pi%2],
-description:descriptions[pi]
+document.getElementById("reset").addEventListener("click",()=>{
+ if(!confirm("Kosongkan semua pilihan preset?"))return;
+ state.clear();document.querySelectorAll("select").forEach(s=>s.value="");document.querySelectorAll(".panel input").forEach(c=>c.checked=false);document.querySelectorAll(".panel").forEach(p=>p.classList.remove("open"));document.querySelectorAll(".multi span:first-child").forEach(s=>s.textContent="Pilih beberapa preset");document.querySelectorAll(".chips").forEach(c=>c.innerHTML="");update();document.getElementById("notice").textContent="Semua preset sudah di-reset.";
 });
-renderActive();
-}
-
-function renderActive(){
-const list=document.getElementById("selected");
-list.innerHTML="";
-if(!active.length){
-list.innerHTML='<li class="small">No laboratory configurations selected.</li>';
-return;
-}
-active.forEach((item,index)=>{
-const li=document.createElement("li");
-li.textContent=item.lab+" — "+item.preset+" ";
-const btn=document.createElement("button");
-btn.className="remove";
-btn.textContent="REMOVE";
-btn.onclick=()=>{active.splice(index,1);renderActive()};
-li.appendChild(btn);
-list.appendChild(li);
-});
-}
-
-function clearPresets(){
-active=[];
-renderActive();
-}
-
-function generate(){
-const genre=document.getElementById("genre").value;
-const bpm=document.getElementById("bpm").value;
-const key=document.getElementById("key").value;
-const tuning=document.getElementById("tuning").value;
-const vocal=document.getElementById("vocal").value;
-const custom=document.getElementById("custom").value.trim();
-const negative=document.getElementById("negative").value.trim();
-
-let result=[];
-result.push("Genre: "+genre+".");
-result.push("Tempo: "+bpm+" BPM.");
-if(key!=="Not specified")result.push("Musical key: "+key+".");
-result.push("Guitar tuning: "+tuning+".");
-result.push("Vocal configuration: "+vocal+".");
-
-if(active.length){
-result.push("\nLAB CONFIGURATIONS:");
-active.forEach(item=>{
-result.push(item.lab+": "+item.description+".");
-});
-}
-
-if(custom)result.push("\nAdditional directions: "+custom);
-if(negative)result.push("\nExclude the following elements: "+negative);
-
-result.push("\nCreate a cohesive, musically consistent arrangement. Preserve the specified musical characteristics, instrumentation, dynamics and production direction. Avoid introducing unrequested elements.");
-result.push("\nProduction-ready Suno AI music prompt.");
-
-document.getElementById("output").value=result.join("\n");
-}
-
-async function copyPrompt(){
-const output=document.getElementById("output");
-if(!output.value){alert("Generate a prompt first.");return}
-try{
-await navigator.clipboard.writeText(output.value);
-alert("Prompt copied successfully.");
-}catch(e){
-output.select();
-document.execCommand("copy");
-alert("Prompt copied.");
-}
-}
+document.getElementById("expandAll").addEventListener("click",()=>document.querySelectorAll(".lab").forEach(section=>{const head=section.querySelector(".labhead"),grid=section.querySelector(".fields");head.setAttribute("aria-expanded","true");grid.classList.remove("collapsed");}));
+document.getElementById("collapseAll").addEventListener("click",()=>document.querySelectorAll(".lab").forEach(section=>{const head=section.querySelector(".labhead"),grid=section.querySelector(".fields");head.setAttribute("aria-expanded","false");grid.classList.add("collapsed");}));
+update();
 </script>
 </body>
 </html>

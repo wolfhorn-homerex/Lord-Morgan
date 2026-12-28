@@ -1,0 +1,327 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>WOLFHORN HOMEREX</title>
+<style>
+:root{--bg:#101014;--panel:#1b1b22;--line:#393943;--red:#a52b35;--gold:#c4a66a;--white:#eeeef1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{text-align:center;padding:30px 16px 22px;background:linear-gradient(145deg,#24232b,#101014);border-bottom:2px solid var(--red)}
+header h1{font-size:27px;letter-spacing:3px;margin:8px 0;color:var(--gold)}
+header p{font-size:12px;letter-spacing:1px;line-height:1.7;color:#bbb}
+.tag{color:var(--red);font-size:11px;font-weight:bold;letter-spacing:2px}
+main{max-width:850px;margin:auto;padding:16px}
+h2{font-size:17px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;font-size:12px;color:#c6c6ce;margin:13px 0 7px}
+input,select,textarea{width:100%;background:#101014;color:white;border:1px solid #454550;border-radius:7px;padding:12px;font-size:14px}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:7px;padding:12px 15px;font-weight:bold;cursor:pointer}
+.primary{background:var(--red);color:white;width:100%;margin-top:14px}
+.secondary{background:#353540;color:white}
+.gold{background:var(--gold);color:#171717;width:100%;margin-top:12px}
+button:active{opacity:.75}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.small{font-size:11px;color:#999;line-height:1.6}
+#selected{padding:0;list-style:none}
+#selected li{padding:11px;background:#101014;border:1px solid var(--line);border-radius:7px;margin:8px 0;font-size:13px}
+.remove{float:right;background:#60252c;color:white;padding:5px 9px}
+#output{min-height:230px;line-height:1.6}
+footer{text-align:center;color:#777;padding:25px;font-size:11px;letter-spacing:1px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}header h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">LORD MORGAN SIGNATURE</div>
+<h1>WOLFHORN HOMEREX</h1>
+<p>ULTIMATE COMPOSITION & PRODUCTION SYSTEM<br>
+21 INTEGRATED LABS | 42 FEATURED PRESETS<br>
+ENGINEERED FOR EXTREME METAL COMPOSITION</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>01 — GLOBAL CONFIGURATION</h2>
+<div class="grid">
+<div>
+<label>Primary Genre</label>
+<select id="genre">
+<option>Melodic Black Metal</option>
+<option>Raw Black Metal</option>
+<option>Atmospheric Black Metal</option>
+<option>Symphonic Black Metal</option>
+<option>Death Metal</option>
+<option>Melodic Death Metal</option>
+<option>Gothic Metal</option>
+<option>Power Metal</option>
+<option>Doom Metal</option>
+<option>Thrash Metal</option>
+<option>Extreme Metal</option>
+<option>Custom Genre</option>
+</select>
+</div>
+<div>
+<label>Tempo (BPM)</label>
+<input id="bpm" type="number" value="120" min="30" max="300">
+</div>
+<div>
+<label>Musical Key</label>
+<select id="key">
+<option>Not specified</option>
+<option>A minor</option><option>B minor</option>
+<option>C minor</option><option>D minor</option>
+<option>E minor</option><option>F minor</option>
+<option>G minor</option>
+</select>
+</div>
+<div>
+<label>Guitar Tuning</label>
+<select id="tuning">
+<option>Standard E</option>
+<option>Eb Standard</option>
+<option>D Standard</option>
+<option>C Standard</option>
+<option>B Standard</option>
+<option>Drop D</option>
+<option>Drop C</option>
+<option>Drop B</option>
+<option>Custom Tuning</option>
+</select>
+</div>
+</div>
+<label>Vocal Configuration</label>
+<select id="vocal">
+<option>No vocals / Instrumental</option>
+<option>Raw Black Metal Screams</option>
+<option>High-pitched Black Metal Screams</option>
+<option>Deep Harsh Vocals</option>
+<option>Death Metal Growls</option>
+<option>Clean Male Vocals</option>
+<option>Clean Female Vocals</option>
+<option>Gothic Female Vocals</option>
+<option>Custom Vocal Character</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>02 — INTEGRATED LABS</h2>
+<label>Select Laboratory</label>
+<select id="lab"></select>
+<label>Select Preset (12 options per lab)</label>
+<select id="preset"></select>
+<p class="small">Each laboratory contains 12 configurable preset variations. Select and add multiple labs to build your composition.</p>
+<button class="primary" onclick="addPreset()">+ ADD LAB CONFIGURATION</button>
+</section>
+
+<section class="panel">
+<h2>03 — ACTIVE CONFIGURATIONS</h2>
+<ul id="selected"><li class="small">No laboratory configurations selected.</li></ul>
+<button class="secondary" onclick="clearPresets()">CLEAR ALL CONFIGURATIONS</button>
+</section>
+
+<section class="panel">
+<h2>04 — CUSTOM INSTRUCTIONS</h2>
+<label>Additional Musical Directions</label>
+<textarea id="custom" placeholder="Describe your desired riffs, arrangements, instrument character, production style, or other musical details..."></textarea>
+<label>Negative Prompt / Excluded Elements</label>
+<textarea id="negative" placeholder="Example: No keyboards, no orchestral elements, no clean guitar, no electronic drums..."></textarea>
+</section>
+
+<section class="panel">
+<h2>05 — SUNO PROMPT GENERATOR</h2>
+<button class="gold" onclick="generate()">GENERATE SUNO PROMPT</button>
+<label>Generated Prompt</label>
+<textarea id="output" placeholder="Your generated Suno prompt will appear here..." readonly></textarea>
+<button class="primary" onclick="copyPrompt()">COPY SUNO PROMPT</button>
+<p class="small">Review the generated prompt before using it in Suno AI. This tool generates text instructions, not audio.</p>
+</section>
+</main>
+
+<footer>
+WOLFHORN HOMEREX<br>
+LORD MORGAN SIGNATURE<br>
+ONE SYSTEM. 21 LABS. HUNDREDS OF PRESETS.
+</footer>
+
+<script>
+const labs=[
+"Genre Lab",
+"Atmosphere & Mood Lab",
+"Music Theory Lab",
+"Duration & Time Signature Lab",
+"Tempo & Rhythm Lab",
+"Songwriting & Arrangement Lab",
+"Guitar Riff Character Lab",
+"Guitar Technique Lab",
+"Guitar Sound Lab",
+"Amp & Cabinet Lab",
+"Bass Lab",
+"Drum Sound Lab",
+"Drum Technique Lab",
+"Vocal Lab",
+"Orchestral & Keyboard Lab",
+"Sound Effects Lab",
+"Mixing Lab",
+"Mastering Lab",
+"Production Quality Lab",
+"Special Production Presets",
+"Lyrics & Vocal Production Lab"
+];
+
+const variations=[
+["Raw & Primitive","Dry & Organic"],
+["Aggressive & Intense","Dark & Hostile"],
+["Melodic & Expressive","Cold & Bleak"],
+["Old-School & Classic","Modern & Powerful"],
+["Technical & Precise","Atmospheric & Spacious"],
+["Heavy & Crushing","Fast & Relentless"],
+["Minimal & Direct","Complex & Layered"],
+["Epic & Dramatic","Uncompromising & Extreme"],
+["Tight & Controlled","Loose & Natural"],
+["Dense & Massive","Clear & Articulate"],
+["Dynamic & Evolving","Subtle & Restrained"],
+["Experimental & Unconventional","Custom Signature"]
+];
+
+const descriptions=[
+"raw, primitive character with an unpolished organic approach",
+"dry, organic character with minimal processing and natural definition",
+"aggressive, intense character with forceful execution",
+"dark, hostile character with a bleak and oppressive atmosphere",
+"melodic, expressive character with clearly defined musical identity",
+"cold, bleak character with restrained emotional expression",
+"old-school classic character with traditional extreme metal aesthetics",
+"modern powerful character with strong definition and controlled production",
+"technical, precise character with disciplined execution",
+"atmospheric, spacious character with carefully controlled depth",
+"heavy, crushing character with powerful low-end presence",
+"fast, relentless character with consistent forward momentum",
+"minimal, direct character with no unnecessary embellishment",
+"complex, layered character with clearly separated musical elements",
+"epic, dramatic character with strong dynamic development",
+"uncompromising extreme character with maximum intensity",
+"tight, controlled character with precise timing and articulation",
+"loose, natural character with organic human performance",
+"dense, massive character with substantial sonic weight",
+"clear, articulate character with instrument separation",
+"dynamic, evolving character with changing intensity",
+"subtle, restrained character with carefully controlled expression",
+"experimental, unconventional character with distinctive musical ideas",
+"custom signature configuration with user-defined characteristics"
+];
+
+let active=[];
+const labSelect=document.getElementById("lab");
+const presetSelect=document.getElementById("preset");
+
+labs.forEach((name,i)=>{
+const option=document.createElement("option");
+option.value=i;
+option.textContent=String(i+1).padStart(2,"0")+" — "+name;
+labSelect.appendChild(option);
+});
+
+function loadPresets(){
+const index=Number(labSelect.value);
+presetSelect.innerHTML="";
+variations.forEach((pair,i)=>{
+pair.forEach((name,j)=>{
+const n=i*2+j;
+const option=document.createElement("option");
+option.value=n;
+option.textContent="Preset "+String(n+1).padStart(2,"0")+" — "+name;
+presetSelect.appendChild(option);
+});
+});
+}
+labSelect.addEventListener("change",loadPresets);
+loadPresets();
+
+function addPreset(){
+const li=Number(labSelect.value);
+const pi=Number(presetSelect.value);
+active.push({
+lab:labs[li],
+preset:"Preset "+String(pi+1).padStart(2,"0")+" — "+variations[Math.floor(pi/2)][pi%2],
+description:descriptions[pi]
+});
+renderActive();
+}
+
+function renderActive(){
+const list=document.getElementById("selected");
+list.innerHTML="";
+if(!active.length){
+list.innerHTML='<li class="small">No laboratory configurations selected.</li>';
+return;
+}
+active.forEach((item,index)=>{
+const li=document.createElement("li");
+li.textContent=item.lab+" — "+item.preset+" ";
+const btn=document.createElement("button");
+btn.className="remove";
+btn.textContent="REMOVE";
+btn.onclick=()=>{active.splice(index,1);renderActive()};
+li.appendChild(btn);
+list.appendChild(li);
+});
+}
+
+function clearPresets(){
+active=[];
+renderActive();
+}
+
+function generate(){
+const genre=document.getElementById("genre").value;
+const bpm=document.getElementById("bpm").value;
+const key=document.getElementById("key").value;
+const tuning=document.getElementById("tuning").value;
+const vocal=document.getElementById("vocal").value;
+const custom=document.getElementById("custom").value.trim();
+const negative=document.getElementById("negative").value.trim();
+
+let result=[];
+result.push("Genre: "+genre+".");
+result.push("Tempo: "+bpm+" BPM.");
+if(key!=="Not specified")result.push("Musical key: "+key+".");
+result.push("Guitar tuning: "+tuning+".");
+result.push("Vocal configuration: "+vocal+".");
+
+if(active.length){
+result.push("\nLAB CONFIGURATIONS:");
+active.forEach(item=>{
+result.push(item.lab+": "+item.description+".");
+});
+}
+
+if(custom)result.push("\nAdditional directions: "+custom);
+if(negative)result.push("\nExclude the following elements: "+negative);
+
+result.push("\nCreate a cohesive, musically consistent arrangement. Preserve the specified musical characteristics, instrumentation, dynamics and production direction. Avoid introducing unrequested elements.");
+result.push("\nProduction-ready Suno AI music prompt.");
+
+document.getElementById("output").value=result.join("\n");
+}
+
+async function copyPrompt(){
+const output=document.getElementById("output");
+if(!output.value){alert("Generate a prompt first.");return}
+try{
+await navigator.clipboard.writeText(output.value);
+alert("Prompt copied successfully.");
+}catch(e){
+output.select();
+document.execCommand("copy");
+alert("Prompt copied.");
+}
+}
+</script>
+</body>
+</html>
